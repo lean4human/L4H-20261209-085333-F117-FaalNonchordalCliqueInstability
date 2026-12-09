@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $r\\ge 1$, do there exist a finite simple undirected graph $G$ and a subset $B\\subseteq V(G)$",
+      "id": "positive-connectivity-and-witnesses",
+      "lean_fragment": "∀ r : ℕ, 1 ≤ r →\n    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (B : Finset V),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A graph is $r$-connected if deleting any set of fewer than $r$ vertices leaves a connected graph.",
+      "id": "vertex-deletion-connectivity",
+      "lean_fragment": "∀ S : Finset V, S.card < r → (G.induce {v | v ∉ S}).Connected",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is $K_{r+3}$-free if it has no clique of size $r+3$.",
+      "id": "excluded-clique",
+      "lean_fragment": "G.CliqueFree (r + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is chordal if every cycle of length at least four has a chord.",
+      "id": "nonchordality",
+      "lean_fragment": "def FaalHasChord {V : Type} {G : SimpleGraph V} {v : V} (p : G.Walk v v) : Prop :=\n  ∃ i j : Fin p.length, i.val + 1 < j.val ∧\n    ¬(i.val = 0 ∧ j.val + 1 = p.length) ∧ G.Adj (p.getVert i) (p.getVert j)\n\n/-- Every cycle of length at least four has a chord, as in the text on page 9. -/\ndef FaalChordal {V : Type} (G : SimpleGraph V) : Prop :=\n  ∀ v (p : G.Walk v v), p.IsCycle → 4 ≤ p.length → FaalHasChord p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$C_B(G;x,y)=\\sum_{\\substack{K\\subseteq V(G)\\\\ K\\text{ a clique}}}x^{|K|}y^{|K\\cap B|}.$$",
+      "id": "restricted-clique-polynomial",
+      "lean_fragment": "exact ∑ K ∈ (Finset.univ : Finset V).powerset.filter (fun (K : Finset V) => G.IsClique (K : Set V)),\n    x ^ K.card * y ^ (K ∩ B).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A real-coefficient polynomial is real stable if it is nonzero and does not vanish for any complex $x,y$ with $\\operatorname{Im}(x)>0$ and $\\operatorname{Im}(y)>0$.",
+      "id": "failure-of-real-stability",
+      "lean_fragment": "(∃ x y, f x y ≠ 0) ∧ ∀ x y, 0 < x.im → 0 < y.im → f x y ≠ 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every integer $r\\ge 1$, do there exist a finite simple undirected graph $G$ and a subset $B\\subseteq V(G)$ such that $G$ is $r$-connected, $K_{r+3}$-free and nonchordal, and the bivariate $B$-restricted clique polynomial $C_B(G;x,y)$ fails to be real stable?",
+      "id": "joint-witness-and-proof-direction",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 1 ≤ r →\n    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (B : Finset V),\n      FaalVertexDeletionConnected G r ∧ G.CliqueFree (r + 3) ∧\n        ¬FaalChordal G ∧ ¬FaalRealStable (faalCliqueEval G B)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-f6055e2d00fb996937ac9ad1fa929e48c72af571",
+  "reading": {
+    "en": {
+      "contribution": "For every positive integer r, joining a complete graph on max(r−2, 0) vertices to a four-cycle and marking one cycle vertex realizes all four requirements.",
+      "credit": "Hossein Teimoori Faal posed the question in arXiv:2602.24151v1, section 7, item 1, second sentence. TrureTuring proves the affirmative family in FaalNonStable.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+      "motivation": "The question asks whether large vertex connectivity and the exclusion of a specified complete graph allow a zero in the product of two open upper half-planes when the graph has an induced cycle of length at least four.",
+      "statement": "For every integer $r\\ge 1$, do there exist a finite simple undirected graph $G$ and a subset $B\\subseteq V(G)$ such that $G$ is $r$-connected, $K_{r+3}$-free and nonchordal, and the bivariate $B$-restricted clique polynomial $C_B(G;x,y)$ fails to be real stable?",
+      "title": "Nonchordal graphs with unstable restricted clique polynomials (Teimoori Faal, Open Problem 1, second sentence)"
+    },
+    "zh": {
+      "contribution": "对任意正整数 r，将 max(r−2, 0) 个顶点的完全图与四圈作连接，并在四圈中选一个标记顶点，即可同时满足四项条件。",
+      "credit": "Hossein Teimoori Faal 在 arXiv:2602.24151v1 第 7 节第 1 项第二句提出此题。TrureTuring 在固定提交 837f9c718ae0607cf45876459311ba4677717d22 的 FaalNonStable.result 给出肯定解答。",
+      "motivation": "此题考察有限图在满足任意给定的顶点连通度下界、排除指定大小的团且含有诱导长圈时，其限制团多项式能否在两个开上半平面的乘积中取零。",
+      "statement": "对每个整数 $r\\ge 1$，是否存在有限简单无向图 $G$ 及顶点子集 $B\\subseteq V(G)$，使 $G$ 是 $r$-连通的非弦图且不含 $K_{r+3}$，并且关于 $B$ 的二元限制团多项式 $C_B(G;x,y)$ 不具有实稳定性？",
+      "title": "非弦图的二元 B-限制团多项式能否失去实稳定性（Teimoori Faal，开放问题 1 第二句）"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-085333-F117-FaalNonchordalCliqueInstability",
+  "review_scope": {
+    "boundary_cases": "The least parameter is r = 1, and empty deletion is required. The first possible forbidden clique has four vertices. The chord condition covers cycles from length four, the empty clique supplies the constant term, and the upper half-planes use strict inequalities.",
+    "correspondence": {
+      "conclusion": "At each positive r, a single pair (G,B) has deletion connectivity at least r, excludes K_{r+3}, is nonchordal and gives a bivariate clique polynomial that fails to be real stable.",
+      "correspondence": "Fintype and SimpleGraph encode the finite graph, and Finset ranges over all its subsets. The vertex-complement induced graph retains the surviving vertices and edges after deletion. A simple cycle is induced precisely when it has no chord. The finite clique sum supplies the real coefficients, and its value at x = 0 establishes the nonzero side of the stability definition.",
+      "definitions": "Section 2 on page 3 sets the graph domain. Definitions 2.1 and 2.4 on page 4 give the clique sum and real stability. Definitions 4.2 and 4.3 on page 7 give vertex deletion connectivity and chordality.",
+      "hypotheses": "The parameter r is a positive integer. The witnesses are a finite simple undirected graph G and a designated subset B of its vertices. Each graph predicate is a requirement on the existential witness.",
+      "reviewer": "site-review-4ioOQgJ0Pmjc0OC525Qt1NTHdnkWv8v2V8uT4T2NufY",
+      "scope": "Item 1's second sentence asks for an unstable nonchordal witness. The first sentence concerns necessity in the stable setting and has its own Lean4Human target. Theorem 4.8 does not enter the source correspondence or the supplied proof.",
+      "source_statement": "Hossein Teimoori Faal, arXiv:2602.24151v1, section 7, Open Problem 1, second sentence, printed and PDF page 18. The opening paragraph of section 4 on page 7 fixes positive integral r."
+    },
+    "dependencies": "The target imports Mathlib CycleGraph and Complex.Basic for graph and complex definitions. The positive proof imports the fixed TrureTuring theorem separately. Topic CI compiles and verifies the submitted proof.",
+    "domains": "The outer domain is the positive naturals. Witnesses range over finite simple undirected graphs with an arbitrary marked subset, and the polynomial is evaluated on ℂ × ℂ with real coefficients from clique enumeration.",
+    "nonvacuity": "Every admissible r has an independent witness in the fixed upstream family. The vertex set contains a four-cycle, B is a singleton on it, and (i,−1+i) is a zero of the nonzero clique polynomial.",
+    "preparer": "site-publication-f6055e2d00fb996937ac9ad1fa929e48c72af571",
+    "reviewer": "site-review-4ioOQgJ0Pmjc0OC525Qt1NTHdnkWv8v2V8uT4T2NufY",
+    "source_sha256": "2799b5166ae070159c903faddaeee18b750ff35efdf194af93e9af8073fc4ec5",
+    "target_digest": "76282b942588dcf1726b0b5883f6bec304beefeb26a98973fc0e1091282daae8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Hossein Teimoori Faal"
+    ],
+    "locator": "Section 7, Open Problem 1, second sentence, p. 18. See Definitions 2.1 and 2.4 on p. 4 and Definitions 4.2 and 4.3 on p. 7.",
+    "path": "README.md",
+    "prior_credit": "Hossein Teimoori Faal posed the existence question. TrureTuring answered it affirmatively for every positive integer r with the join of a complete graph on max(r−2, 0) vertices and a four-cycle, marking one vertex of the cycle. The full family is proved in D5.S3.Combinatorics.Graph.CliquePolynomial.FaalNonStable.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+    "revision": "f6055e2d00fb996937ac9ad1fa929e48c72af571",
+    "sha256": "2799b5166ae070159c903faddaeee18b750ff35efdf194af93e9af8073fc4ec5"
+  },
+  "source_digest": "2799b5166ae070159c903faddaeee18b750ff35efdf194af93e9af8073fc4ec5",
+  "sources": {
+    "README.md": {
+      "sha256": "2799b5166ae070159c903faddaeee18b750ff35efdf194af93e9af8073fc4ec5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Mathlib.Analysis.Complex.Basic\n\nopen Finset Complex\nopen scoped Classical\n\n/-- Definition 2.1, evaluated at complex arguments. The empty clique contributes 1. -/\nnoncomputable def faalCliqueEval {V : Type} [Fintype V] [DecidableEq V]\n    (G : SimpleGraph V) (B : Finset V) (x y : ℂ) : ℂ := by\n  exact ∑ K ∈ (Finset.univ : Finset V).powerset.filter (fun (K : Finset V) => G.IsClique (K : Set V)),\n    x ^ K.card * y ^ (K ∩ B).card\n\n/-- Bivariate real stability in Definition 2.4. -/\ndef FaalRealStable (f : ℂ → ℂ → ℂ) : Prop :=\n  (∃ x y, f x y ≠ 0) ∧ ∀ x y, 0 < x.im → 0 < y.im → f x y ≠ 0\n\n/-- Vertex deletion connectivity in Definition 4.2. -/\ndef FaalVertexDeletionConnected {V : Type} [Fintype V] (G : SimpleGraph V) (r : ℕ) : Prop :=\n  ∀ S : Finset V, S.card < r → (G.induce {v | v ∉ S}).Connected\n\n/-- An edge between nonconsecutive positions of a cycle, excluding its closing edge. -/\ndef FaalHasChord {V : Type} {G : SimpleGraph V} {v : V} (p : G.Walk v v) : Prop :=\n  ∃ i j : Fin p.length, i.val + 1 < j.val ∧\n    ¬(i.val = 0 ∧ j.val + 1 = p.length) ∧ G.Adj (p.getVert i) (p.getVert j)\n\n/-- Every cycle of length at least four has a chord, as in the text on page 9. -/\ndef FaalChordal {V : Type} (G : SimpleGraph V) : Prop :=\n  ∀ v (p : G.Walk v v), p.IsCycle → 4 ≤ p.length → FaalHasChord p\n\n/-- The existence question in Section 7, Open Problem 1, second sentence. -/\ndef wishpool_target_prop : Prop :=\n  ∀ r : ℕ, 1 ≤ r →\n    ∃ (V : Type) (_ : Fintype V) (_ : DecidableEq V) (G : SimpleGraph V) (B : Finset V),\n      FaalVertexDeletionConnected G r ∧ G.CliqueFree (r + 3) ∧\n        ¬FaalChordal G ∧ ¬FaalRealStable (faalCliqueEval G B)\n",
+    "state": "preparing",
+    "target_digest": "76282b942588dcf1726b0b5883f6bec304beefeb26a98973fc0e1091282daae8"
+  },
+  "target_id": "proposition"
+}
