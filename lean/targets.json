@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-085333-F117-FaalNonchordalCliqueInstability",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $r\\ge 1$, do there exist a finite simple undirected graph $G$ and a subset $B\\subseteq V(G)$ such that $G$ is $r$-connected, $K_{r+3}$-free and nonchordal, and the bivariate $B$-restricted clique polynomial $C_B(G;x,y)$ fails to be real stable?",
+          "title": "Nonchordal graphs with unstable restricted clique polynomials (Teimoori Faal, Open Problem 1, second sentence)",
+          "value": "The question tests whether arbitrarily high vertex connectivity and the exclusion of K_{r+3} can coexist with a zero of the restricted clique polynomial in the product of two upper half-planes when the graph has an induced cycle of length at least four."
+        },
+        "zh": {
+          "statement": "对每个整数 $r\\ge 1$，是否存在有限简单无向图 $G$ 及顶点子集 $B\\subseteq V(G)$，使 $G$ 是 $r$-连通的非弦图且不含 $K_{r+3}$，并且关于 $B$ 的二元限制团多项式 $C_B(G;x,y)$ 不具有实稳定性？",
+          "title": "非弦图的二元 B-限制团多项式能否失去实稳定性（Teimoori Faal，开放问题 1 第二句）",
+          "value": "此题检验带有长度至少为四的诱导圈的图，能否同时具有任意高的顶点连通性、不含相应的 K_{r+3}，并且其限制团多项式在两个变量的虚部均为正时仍有零点。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Hossein Teimoori Faal"
+        ],
+        "locator": "Section 7, Open Problem 1, second sentence, p. 18. See Definitions 2.1 and 2.4 on p. 4 and Definitions 4.2 and 4.3 on p. 7.",
+        "path": "README.md",
+        "prior_credit": "Hossein Teimoori Faal posed the existence question. TrureTuring answered it affirmatively for every positive integer r with the join of a complete graph on max(r−2, 0) vertices and a four-cycle, marking one vertex of the cycle. The full family is proved in D5.S3.Combinatorics.Graph.CliquePolynomial.FaalNonStable.result at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "f6055e2d00fb996937ac9ad1fa929e48c72af571",
+        "sha256": "2799b5166ae070159c903faddaeee18b750ff35efdf194af93e9af8073fc4ec5"
+      },
+      "state": "preparing",
+      "target_digest": "76282b942588dcf1726b0b5883f6bec304beefeb26a98973fc0e1091282daae8"
+    }
+  }
 }
