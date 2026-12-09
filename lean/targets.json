@@ -24,6 +24,30 @@
           "value": "此题检验带有长度至少为四的诱导圈的图，能否同时具有任意高的顶点连通性、不含相应的 K_{r+3}，并且其限制团多项式在两个变量的虚部均为正时仍有零点。"
         }
       },
+      "review": {
+        "boundary_cases": "The least parameter is r = 1, and empty deletion is required. The first possible forbidden clique has four vertices. The chord condition covers cycles from length four, the empty clique supplies the constant term, and the upper half-planes use strict inequalities.",
+        "correspondence": {
+          "conclusion": "At each positive r, a single pair (G,B) has deletion connectivity at least r, excludes K_{r+3}, is nonchordal and gives a bivariate clique polynomial that fails to be real stable.",
+          "correspondence": "Fintype and SimpleGraph encode the finite graph, and Finset ranges over all its subsets. The vertex-complement induced graph retains the surviving vertices and edges after deletion. A simple cycle is induced precisely when it has no chord. The finite clique sum supplies the real coefficients, and its value at x = 0 establishes the nonzero side of the stability definition.",
+          "definitions": "Section 2 on page 3 sets the graph domain. Definitions 2.1 and 2.4 on page 4 give the clique sum and real stability. Definitions 4.2 and 4.3 on page 7 give vertex deletion connectivity and chordality.",
+          "hypotheses": "The parameter r is a positive integer. The witnesses are a finite simple undirected graph G and a designated subset B of its vertices. Each graph predicate is a requirement on the existential witness.",
+          "reviewer": "site-review-4ioOQgJ0Pmjc0OC525Qt1NTHdnkWv8v2V8uT4T2NufY",
+          "scope": "Item 1's second sentence asks for an unstable nonchordal witness. The first sentence concerns necessity in the stable setting and has its own Lean4Human target. Theorem 4.8 does not enter the source correspondence or the supplied proof.",
+          "source_statement": "Hossein Teimoori Faal, arXiv:2602.24151v1, section 7, Open Problem 1, second sentence, printed and PDF page 18. The opening paragraph of section 4 on page 7 fixes positive integral r."
+        },
+        "dependencies": "The target imports Mathlib CycleGraph and Complex.Basic for graph and complex definitions. The positive proof imports the fixed TrureTuring theorem separately. Topic CI compiles and verifies the submitted proof.",
+        "domains": "The outer domain is the positive naturals. Witnesses range over finite simple undirected graphs with an arbitrary marked subset, and the polynomial is evaluated on ℂ × ℂ with real coefficients from clique enumeration.",
+        "evidence": {
+          "audit_sha256": "cacdea8cdfd3de29ee218a8b85de27a67ddedf09818d449e2178d8c75619c1c3",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9f3b707f6fcf6ee9c597eb6f72c5099f7c880c3d340f50ee400580ab319b8688"
+        },
+        "nonvacuity": "Every admissible r has an independent witness in the fixed upstream family. The vertex set contains a four-cycle, B is a singleton on it, and (i,−1+i) is a zero of the nonzero clique polynomial.",
+        "preparer": "site-publication-f6055e2d00fb996937ac9ad1fa929e48c72af571",
+        "reviewer": "site-review-4ioOQgJ0Pmjc0OC525Qt1NTHdnkWv8v2V8uT4T2NufY",
+        "source_sha256": "2799b5166ae070159c903faddaeee18b750ff35efdf194af93e9af8073fc4ec5",
+        "target_digest": "76282b942588dcf1726b0b5883f6bec304beefeb26a98973fc0e1091282daae8"
+      },
       "source": {
         "authors": [
           "Hossein Teimoori Faal"
@@ -34,7 +58,7 @@
         "revision": "f6055e2d00fb996937ac9ad1fa929e48c72af571",
         "sha256": "2799b5166ae070159c903faddaeee18b750ff35efdf194af93e9af8073fc4ec5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "76282b942588dcf1726b0b5883f6bec304beefeb26a98973fc0e1091282daae8"
     }
   }
