@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The lower endpoint is r = 1. The hypotheses on the witness still apply there. A finite graph of any cardinality can be relabelled on a type Fin n.",
+      "clause": "positive-connectivity-and-witnesses",
+      "conclusion": "The witness scope contains the entire conjunction, so the same G and its subset B satisfy all the properties for the chosen r.",
+      "definitions": "A Fintype on V enumerates a finite vertex set. SimpleGraph records symmetric irreflexive adjacency, and a Finset of vertices represents any subset of this finite V.",
+      "dependencies": "The existential clause uses the Mathlib finite-type and simple-graph representations. The statement relies on no stability or graph-existence theorem.",
+      "hypotheses": "The positive-integer condition becomes 1 ≤ r. Decidable equality can be supplied classically for a finite vertex set and leaves the graph domain intact.",
+      "nonvacuity": "There are admissible parameters beginning at r = 1, and the witness includes a graph and mark explicitly for every r. Nonchordality also forces at least four vertices.",
+      "quantifiers": "The section 4 opening fixes an arbitrary positive integer r. For each such r the existence question permits new witnesses G and B.",
+      "scope_and_credit": "Hossein Teimoori Faal posed the existence question in section 7, item 1, second sentence. The parameter convention comes from page 7 and the graph convention from page 3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty deletion qualifies for every positive r and is the only qualifying deletion when r = 1. Deletion of exactly r vertices is outside the condition.",
+      "clause": "vertex-deletion-connectivity",
+      "conclusion": "Every allowed deletion leaves a connected induced graph, and the outer conjunction requires this of the same witness as the clique exclusion and both negations.",
+      "definitions": "The induced graph on the vertices outside S retains exactly the edges surviving vertex deletion. Mathlib Connected means the resulting graph is nonempty and all its vertices are mutually reachable.",
+      "dependencies": "The predicate uses Mathlib induced graphs and connectedness. In the supplied proof hConnected.2 projects the deletion property out of the stronger upstream RConnected predicate.",
+      "hypotheses": "The bound S.card < r implements Definition 4.2 verbatim in cardinality. The frozen target carries the single deletion condition from that definition.",
+      "nonvacuity": "Taking S empty requires the witness itself to be connected. In particular, the condition cannot be satisfied by an empty graph at a positive r.",
+      "quantifiers": "The condition ranges over every finite subset S of vertices with cardinality strictly smaller than the current r.",
+      "scope_and_credit": "The deletion definition belongs to Faal's Definition 4.2 on page 7. The bound r < Fintype.card V is an additional component of TrureTuring's witness.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At r = 1 the threshold is four. For larger r, the cutoff increases with r and leaves all smaller clique sizes available.",
+      "clause": "excluded-clique",
+      "conclusion": "The graph chosen for the current r must have no copy of K_{r+3} as a subgraph.",
+      "definitions": "A clique is a set of pairwise adjacent vertices. Mathlib CliqueFree n rules out a finset forming a clique of cardinality n.",
+      "dependencies": "The target uses Mathlib SimpleGraph.CliqueFree directly, and the upstream witness supplies precisely the same predicate with the same n.",
+      "hypotheses": "The forbidden complete subgraph has order r + 3. A clique on more vertices would also contain a clique of that order.",
+      "nonvacuity": "This clause is compatible with a chordless cycle since a four-cycle has clique number two. The verified family keeps its clique number at most max(r−2, 0) + 2.",
+      "quantifiers": "The assertion excludes every clique on r + 3 vertices in the witness graph, with r bound by the outer universal quantifier.",
+      "scope_and_credit": "The forbidden complete graph occurs in Faal's existence question on page 18. The mathematical convention for cliques is stated on page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Triangles are outside the chord requirement. In a length-four cycle the only candidate chords join positions zero and two or positions one and three.",
+      "clause": "nonchordality",
+      "conclusion": "The conclusion uses ¬FaalChordal G. An induced cycle of length at least four therefore provides the required witness of nonchordality.",
+      "definitions": "Indices in Fin p.length list the cycle vertices once. The gap between i and j excludes successive vertices, and the additional test excludes the edge from the last position to the first.",
+      "dependencies": "The Lean predicate uses Mathlib walk indexing, IsCycle and graph adjacency. Its body agrees with the corresponding upstream Chordal and HasChord definitions.",
+      "hypotheses": "Mathlib IsCycle supplies a simple cycle. In a simple undirected graph such a cycle is induced exactly when it has no edge joining nonconsecutive vertices.",
+      "nonvacuity": "The join construction keeps the adjacency relation on the four cycle vertices unchanged, so those vertices still induce a chordless cycle in the full graph.",
+      "quantifiers": "Chordality tests every closed walk that is a cycle of length at least four. Its negation in the target expresses existence of a cycle in that range without a chord.",
+      "scope_and_credit": "Faal's Definition 4.3 on page 7 uses induced cycles. The example on page 9 uses the equivalent convention of chords for cycles of length greater than three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty clique contributes 1. For an empty mark the y powers are all zero, and for the full mark the monomial on K becomes (xy) raised to the size of K.",
+      "clause": "restricted-clique-polynomial",
+      "conclusion": "The evaluated function has the same value as the source polynomial at each pair of complex arguments, including the pairs used in the stability test.",
+      "definitions": "The weight has x degree equal to the clique size and y degree equal to the number of marked clique vertices. The finite sum evaluates the actual polynomial at complex arguments.",
+      "dependencies": "The sum uses Mathlib Finset powersets, graph cliques and complex arithmetic. It is definitionally the same evaluation as the upstream C_B.",
+      "hypotheses": "The target uses a finite simple graph and a subset B of its vertices. Counting one monomial per clique gives nonnegative integer coefficients, which are real.",
+      "nonvacuity": "At x = 0 all nonempty cliques contribute zero and the constant term gives value 1, so the evaluated polynomial always has a nonzero value.",
+      "quantifiers": "The powerset enumerates each subset K of the finite vertex set exactly once. Filtering keeps precisely the cliques, and B is the mark bound in the outer witness.",
+      "scope_and_credit": "The formula is Definition 2.1 on page 4. The coefficients are supplied by the clique count, as shown by the constant term in Faal's Example 2.3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Points on either real axis are excluded by the strict inequalities. The nonzero evaluation at x = 0 establishes the first conjunct and need not lie in the open upper half-plane.",
+      "clause": "failure-of-real-stability",
+      "conclusion": "The last target conjunct ¬FaalRealStable (faalCliqueEval G B) asks for failure of stability. Since the polynomial is nonzero, this is equivalent to the existence of a zero with both imaginary parts positive.",
+      "definitions": "A polynomial over the infinite field ℂ is identically zero exactly when its complex evaluation is identically zero. The clique sum always comes from a real-coefficient polynomial.",
+      "dependencies": "Mathlib supplies complex evaluation and imaginary parts. The upstream family establishes an upper-half-plane zero without using the paper's Theorem 4.8.",
+      "hypotheses": "Both imaginary parts must be strictly positive at the same pair. The variable y here is complex, under Definition 2.4.",
+      "nonvacuity": "The witness pair (i, −1+i) has imaginary parts one, and the join polynomial vanishes there through its factor 1+x+xy.",
+      "quantifiers": "Existence of a nonzero complex value expresses the nonzero-polynomial requirement. The universal clause tests each pair of upper-half-plane arguments.",
+      "scope_and_credit": "Definition 2.4 on page 4 defines the tested predicate. Faal poses its failure on the witness graph in item 1, second sentence. TrureTuring later proves existence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Witnesses may depend on r. At r = 1 and r = 2 the same marked four-cycle suffices because the condition is a connectivity lower bound.",
+      "clause": "joint-witness-and-proof-direction",
+      "conclusion": "The frozen proposition affirms existence, so an example at every positive r proves wishpool_target_prop. The two predicate negations occur inside that positive proposition.",
+      "definitions": "The conjunction combines deletion connectivity, exclusion of a complete subgraph, failure of chordality and failure of real stability for the designated mark.",
+      "dependencies": "The frozen target combines the displayed definitions and Mathlib clique-freeness. The candidate proof transports the upstream witnesses and projects the deletion property.",
+      "hypotheses": "The ambient assumptions are positivity of r and the finite simple undirected graph domain. The four stated properties are obligations for the witnesses.",
+      "nonvacuity": "For a = max(r−2, 0) the graph K_a joined to C₄ realizes all four clauses simultaneously, with one marked cycle vertex and a genuine upper-half-plane zero.",
+      "quantifiers": "Fix an arbitrary positive integer r and choose one finite graph G and one vertex subset B. Every conjunct is inside that same existential scope.",
+      "scope_and_credit": "This is Faal's page 18 existence question. The paper's preceding necessity question concerns stable examples. TrureTuring supplies the affirmative theorem for the full r range.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9f3b707f6fcf6ee9c597eb6f72c5099f7c880c3d340f50ee400580ab319b8688",
+  "repository": "lean4human/L4H-20261209-085333-F117-FaalNonchordalCliqueInstability",
+  "reviewer_operation": "site-review-4ioOQgJ0Pmjc0OC525Qt1NTHdnkWv8v2V8uT4T2NufY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The seven clauses account for the full existence question in section 7, item 1, second sentence, with the arbitrary positive integer r taken from the opening of section 4 and the finite simple undirected graph domain from section 2. Lean places the two witnesses inside the quantifier for r and requires all four properties of a single pair. The clique sum counts all cliques and gives value one at x = 0, so the negated stability test detects an upper-half-plane zero of the same polynomial. The cycle-and-chord predicate matches the induced-cycle definition. The proof obligation is the affirmative existence statement, which is independent of the necessity question in the preceding sentence.",
+  "source_digest": "2799b5166ae070159c903faddaeee18b750ff35efdf194af93e9af8073fc4ec5",
+  "target_id": "proposition"
+}
